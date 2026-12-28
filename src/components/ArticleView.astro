@@ -61,7 +61,7 @@ const seriesIndex = seriesNotes.findIndex((item) => item.id === entry.id);
         <div class="article-prose">
           <Content components={{ RiscvDiagram }} />
         </div>
-        {!fiction && <NoteSidebar entries={notes} currentId={entry.id} />}
+        {!fiction && <NoteSidebar entries={notes as CollectionEntry<'note'>[]} currentId={entry.id} />}
         <nav class="article-pagination" aria-label="相邻文章">
           {previous ? (
             <a href={entryPath(previous)}>

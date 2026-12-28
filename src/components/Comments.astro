@@ -3,6 +3,13 @@
 </section>
 
 <script>
+  function giscusThemeUrl() {
+    const light = document.documentElement.dataset.theme === 'light';
+    const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (local) return light ? 'light' : 'https://wrongtrojan.github.io/css/giscus-dracula.css';
+    return `${location.origin}/css/${light ? 'giscus-light.css' : 'giscus-dracula.css'}`;
+  }
+
   const giscus = {
     src: 'https://giscus.app/client.js',
     repo: 'wrongtrojan/wrongtrojan.github.io',
@@ -14,7 +21,6 @@
     reactionsEnabled: '1',
     emitMetadata: '0',
     inputPosition: 'bottom',
-    theme: 'https://wrongtrojan.github.io/css/giscus-dracula.css',
     lang: 'zh-CN',
   };
 
@@ -35,7 +41,7 @@
     script.setAttribute('data-reactions-enabled', giscus.reactionsEnabled);
     script.setAttribute('data-emit-metadata', giscus.emitMetadata);
     script.setAttribute('data-input-position', giscus.inputPosition);
-    script.setAttribute('data-theme', giscus.theme);
+    script.setAttribute('data-theme', giscusThemeUrl());
     script.setAttribute('data-lang', giscus.lang);
     host.append(script);
   }

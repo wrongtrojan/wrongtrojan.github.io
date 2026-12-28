@@ -3,15 +3,43 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { site } from '../data/site';
-import { entryPath, isIndex, plainSummary, treeId } from '../utils/content';
+import { entryPath, isIndex, plainSummary, sortEntries, treeId } from '../utils/content';
 import hero from '../assets/homepageImage.png';
 import author from '../assets/author.jpg';
 
 const dated = (entry: { data: { draft?: boolean; date?: Date } }) => !entry.data.draft && Boolean(entry.data.date);
 
-const notes = (await getCollection('note', dated))
-  .filter((entry) => !isIndex(entry))
+const noteEntries = await getCollection('note', (entry) => !entry.data.draft);
+const notes = noteEntries
+  .filter((entry) => dated(entry) && !isIndex(entry))
   .sort((a, b) => (b.data.date?.valueOf() || 0) - (a.data.date?.valueOf() || 0));
+
+const noteCount = (prefix: string) =>
+  notes.filter((item) => treeId(item).toLowerCase().startsWith(`${prefix.toLowerCase()}/`)).length;
+
+const noteGroups = ['computerscience', 'mathematics'].map((slug) => {
+  const parent = noteEntries.find((entry) => isIndex(entry) && entryPath(entry) === `/note/${slug}/`);
+  const children = sortEntries(
+    noteEntries.filter((entry) => {
+      if (!isIndex(entry)) return false;
+      const parts = treeId(entry).split('/').filter(Boolean);
+      return parts.length === 2 && parts[0].toLowerCase() === slug;
+    }),
+  ).map((entry) => ({
+    href: entryPath(entry),
+    title: entry.data.title,
+    summary: plainSummary(entry.body, entry.data.description),
+    count: noteCount(treeId(entry)),
+    id: entry.id,
+  }));
+  return {
+    href: parent ? entryPath(parent) : `/note/${slug}/`,
+    title: parent?.data.title || slug,
+    summary: parent ? plainSummary(parent.body, parent.data.description) : '',
+    count: parent ? noteCount(treeId(parent)) : children.reduce((sum, item) => sum + item.count, 0),
+    children,
+  };
+});
 
 const createEntries = await getCollection('create');
 const createIndexes = createEntries.filter((entry) => !entry.data.draft && isIndex(entry) && treeId(entry));
@@ -19,7 +47,6 @@ const novels = createEntries
   .filter((entry) => dated(entry) && !isIndex(entry))
   .sort((a, b) => (b.data.date?.valueOf() || 0) - (a.data.date?.valueOf() || 0));
 
-const latestNotes = notes.slice(0, 3);
 const latestNovels: { href: string; title: string; summary: string; date?: Date; id: string }[] = [];
 const seenWorks = new Set<string>();
 for (const entry of novels) {
@@ -69,16 +96,29 @@ for (const entry of novels) {
         <h2>笔记</h2>
         <a class="section-more" href="/note/">查看更多 <span aria-hidden="true">→</span></a>
       </div>
-      <div class="article-list preview-grid">
-        {latestNotes.map((entry) => (
-          <ArticleCard
-            href={entryPath(entry)}
-            title={entry.data.title}
-            summary={plainSummary(entry.body, entry.data.description)}
-            badge="笔记"
-            meta={entry.data.date ? [entry.data.date.toISOString().slice(0, 10)] : []}
-            transitionName={`title-${entry.id}`}
-          />
+      <div class="note-board">
+        {noteGroups.map((group) => (
+          <section class="note-board-col">
+            <div class="note-board-head">
+              <div>
+                <h3>
+                  <a href={group.href} transition:name={`title-${group.title}`}>{group.title}</a>
+                </h3>
+                {group.summary && <p>{group.summary}</p>}
+              </div>
+              <a class="section-more" href={group.href}>{group.count} 篇 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="note-topic-grid">
+              {group.children.map((item) => (
+                <a class="glass-card note-topic" href={item.href}>
+                  <span class="ornament-corners" aria-hidden="true"><i></i></span>
+                  <strong transition:name={`title-${item.id}`}>{item.title}</strong>
+                  {item.summary && <span class="note-topic-summary">{item.summary}</span>}
+                  <span class="note-topic-count">{item.count} 篇</span>
+                </a>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
     </section>

@@ -7,40 +7,74 @@ import PageBackground from '../components/PageBackground.astro';
 <Layout title="关于" description="关于">
   <PageBackground />
   <div class="article-shell">
-    <div class="article-layout novel-layout">
-      <article class="article article-prose" data-pagefind-body>
-        <a class="author-chip about-avatar" href="/about/">
-          <img src={author.src} width="96" height="96" alt="" />
-          <span>
-            <strong>{site.author}</strong>
-            <small>作者</small>
-          </span>
-        </a>
-        <h2>自我介绍</h2>
-        <blockquote>
-          <p>你好！欢迎来到这个网站。</p>
-          <p>这是使用 Astro 和 GitHub Pages 搭建的个人博客，用于记录个人学习和生活</p>
-        </blockquote>
-        <h2>博客内容</h2>
-        <ul>
-          <li><strong>学习笔记</strong>：主要是数学学习和计算机科学学习</li>
-          <li><strong>个人创作</strong>：偶尔也有个人创作，大多是短篇小说</li>
-        </ul>
-        <h2>教育背景</h2>
-        <ul>
-          <li><strong>学校</strong>：<a href="https://www.whu.edu.cn/">武汉大学</a></li>
-          <li><strong>专业</strong>：<a href="https://sai.whu.edu.cn/">人工智能</a></li>
-          <li><strong>年级</strong>：2025级本科</li>
-        </ul>
-        <h2>与我联系</h2>
-        <blockquote>
-          <p>很高兴能与你交流！你可以通过以下方式找到我：</p>
-        </blockquote>
-        <ul>
-          <li><strong>邮箱</strong>：<a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><strong>GitHub</strong>：<a href={site.github}>{site.github}</a></li>
-        </ul>
-        <blockquote><em>感谢你的访问！我会持续更新内容。</em></blockquote>
+    <div class="article-layout novel-layout about-layout">
+      <article class="article article-prose about-card" data-pagefind-body>
+        <span class="ornament-corners" aria-hidden="true"><i></i></span>
+        <header class="about-profile">
+          <img src={author.src} width="112" height="112" alt="木马的头像" />
+          <div>
+            <p class="about-kicker">关于</p>
+            <h1>{site.author}</h1>
+            <p class="about-role">作者</p>
+          </div>
+        </header>
+
+        <section class="about-block">
+          <h2>自我介绍</h2>
+          <blockquote>
+            <p>你好！欢迎来到这个网站。</p>
+            <p>这是使用 Astro 和 GitHub Pages 搭建的个人博客，用于记录个人学习和生活</p>
+          </blockquote>
+        </section>
+
+        <section class="about-block">
+          <h2>博客内容</h2>
+          <div class="about-grid">
+            <div class="about-tile">
+              <strong>学习笔记</strong>
+              <p>主要是数学学习和计算机科学学习</p>
+            </div>
+            <div class="about-tile">
+              <strong>个人创作</strong>
+              <p>偶尔也有个人创作，大多是短篇小说</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="about-block">
+          <h2>教育背景</h2>
+          <dl class="about-facts">
+            <div>
+              <dt>学校</dt>
+              <dd><a href="https://www.whu.edu.cn/">武汉大学</a></dd>
+            </div>
+            <div>
+              <dt>专业</dt>
+              <dd><a href="https://sai.whu.edu.cn/">人工智能</a></dd>
+            </div>
+            <div>
+              <dt>年级</dt>
+              <dd>2025级本科</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="about-block">
+          <h2>与我联系</h2>
+          <p class="about-lead">很高兴能与你交流！你可以通过以下方式找到我：</p>
+          <div class="about-contacts">
+            <a href={`mailto:${site.email}`}>
+              <span>邮箱</span>
+              <strong>{site.email}</strong>
+            </a>
+            <a href={site.github}>
+              <span>GitHub</span>
+              <strong>{site.github}</strong>
+            </a>
+          </div>
+        </section>
+
+        <p class="about-thanks">感谢你的访问！我会持续更新内容。</p>
       </article>
     </div>
   </div>

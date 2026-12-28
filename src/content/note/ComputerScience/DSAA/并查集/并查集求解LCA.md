@@ -4,8 +4,8 @@ date: 2026-12-28
 draft: false
 weight: 2
 tags: ["并查集"]
-series: ["数据结构与算法"]
-series_order: 19
+series: ["并查集"]
+series_order: 2
 ---
 
 ```cpp

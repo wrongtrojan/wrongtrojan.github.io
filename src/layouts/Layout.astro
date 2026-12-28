@@ -3,7 +3,6 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Search from '../components/Search.astro';
-import Splash from '../components/Splash.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 
@@ -15,11 +14,10 @@ interface Props {
 const { title = site.title, description = site.description, image = '/android-chrome-512x512.png' } = Astro.props;
 const fullTitle = title === site.title ? site.title : `${title} · ${site.title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
 ---
 
 <!doctype html>
-<html lang="zh-CN" class:list={['dark', { 'splash-pending': isHome }]} data-theme="dark">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -40,28 +38,89 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html
     <script is:inline data-astro-rerun>
       (function () {
         try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
           var html = document.documentElement;
-          var path = location.pathname.replace(/\/index\.html$/, '/');
-          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          var skip = path !== '/' || sessionStorage.getItem('splash-done') || reduce;
-          if (skip) {
-            html.classList.remove('splash-pending', 'splash-playing');
-            if (reduce) sessionStorage.setItem('splash-done', '1');
-            return;
-          }
-          html.classList.add('splash-pending', 'splash-playing');
-        } catch (e) {
-          document.documentElement.classList.remove('splash-pending', 'splash-playing');
-        }
+          html.dataset.theme = theme;
+          html.classList.toggle('dark', theme === 'dark');
+          html.classList.toggle('light', theme === 'light');
+          html.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f3fb' : '#181921');
+        } catch (e) {}
       })();
     </script>
   </head>
-  <body>
-    <Splash />
+  <body class="has-hero">
     <a class="skip-link" href="#main">跳到主要内容</a>
     <Header />
     <main class="site-main" id="main"><slot /></main>
     <Footer />
     <Search />
+    <script>
+      function giscusThemeUrl() {
+        const light = document.documentElement.dataset.theme === 'light';
+        const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '[::1]';
+        if (local) return light ? 'light' : 'https://wrongtrojan.github.io/css/giscus-dracula.css';
+        return `${location.origin}/css/${light ? 'giscus-light.css' : 'giscus-dracula.css'}`;
+      }
+
+      function syncGiscusTheme() {
+        const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+        const theme = giscusThemeUrl();
+        if (!iframe?.contentWindow || iframe.dataset.theme === theme) return;
+        iframe.dataset.theme = theme;
+        iframe.contentWindow.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app');
+      }
+
+      function applyTheme(theme: 'light' | 'dark', persist = false) {
+        const html = document.documentElement;
+        html.dataset.theme = theme;
+        html.classList.toggle('dark', theme === 'dark');
+        html.classList.toggle('light', theme === 'light');
+        html.style.colorScheme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f3fb' : '#181921');
+        if (persist) {
+          try { localStorage.setItem('theme', theme); } catch {}
+        }
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+          button.setAttribute('aria-label', theme === 'dark' ? '切换到白天模式' : '切换到黑夜模式');
+          button.setAttribute('title', theme === 'dark' ? '白天模式' : '黑夜模式');
+        });
+        const header = document.querySelector<HTMLElement>('[data-header]');
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
+        syncGiscusTheme();
+      }
+
+      function currentTheme(): 'light' | 'dark' {
+        return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      }
+
+      function setupTheme() {
+        applyTheme(currentTheme());
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+          if (button.dataset.ready) return;
+          button.dataset.ready = 'true';
+          button.addEventListener('click', () => {
+            applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+          });
+        });
+      }
+
+      setupTheme();
+      document.addEventListener('astro:page-load', setupTheme);
+      document.addEventListener('astro:after-swap', () => applyTheme(currentTheme()));
+      window.addEventListener('message', (event) => {
+        if (event.origin !== 'https://giscus.app') return;
+        const payload = event.data?.giscus;
+        if (!payload || (!payload.discussion && !payload.error)) return;
+        const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+        if (iframe) iframe.dataset.theme = '';
+        syncGiscusTheme();
+      });
+    </script>
   </body>
 </html>

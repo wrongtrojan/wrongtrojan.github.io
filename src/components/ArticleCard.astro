@@ -10,12 +10,14 @@ interface Props {
 const { href, title, summary, badge, meta = [], transitionName } = Astro.props;
 ---
 
-<a class="article-card" href={href}>
+<a class="glass-card article-card" href={href}>
   <span class="ornament-corners" aria-hidden="true"><i></i></span>
-  <span class="article-card-meta">
-    {badge && <span class="article-card-badge">{badge}</span>}
-    {meta.map((item) => <span>{item}</span>)}
-  </span>
+  {(badge || meta.length > 0) && (
+    <span class="article-card-meta">
+      {badge && <span class="article-card-badge">{badge}</span>}
+      {meta.map((item) => <span>{item}</span>)}
+    </span>
+  )}
   {transitionName
     ? <strong transition:name={transitionName}>{title}</strong>
     : <strong>{title}</strong>}

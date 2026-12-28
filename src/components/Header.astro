@@ -22,6 +22,10 @@ const active = (href: string) => href === '/' ? path === '/' : path.startsWith(h
       ) : <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
     <div class="header-actions">
+      <button class="icon-button header-action" type="button" data-theme-toggle aria-label="切换到白天模式" title="白天模式">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
       <button class="icon-button header-action" type="button" data-search-open aria-label="搜索" title="搜索 (Ctrl+K)">⌕</button>
       <button class="icon-button menu-button" type="button" data-menu aria-expanded="false" aria-controls="mobile-navigation" aria-label="打开导航">☰</button>
     </div>

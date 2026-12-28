@@ -16,7 +16,11 @@ export default defineConfig({
       rehypePlugins: [rehypeKatex],
     }),
     shikiConfig: {
-      theme: 'dracula',
+      themes: {
+        light: 'github-light',
+        dark: 'dracula',
+      },
+      defaultColor: false,
       wrap: false,
       langAlias: {
         C: 'c',

@@ -53,7 +53,7 @@ main {
   --color-danger-fg: #ff5555;
   --color-success-fg: #50fa7b;
 
-  font-family: 'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif !important;
   background: transparent !important;
 }
 
@@ -68,14 +68,14 @@ main {
 .gsc-comment-box-textarea,
 textarea {
   border: 1px solid rgba(189, 147, 249, 0.22) !important;
-  border-radius: 12px !important;
+  border-radius: 8px !important;
   background: #21222c !important;
   color: #f8f8f2 !important;
 }
 
 .btn-primary,
 .gsc-comment-box-buttons .btn-primary {
-  border-radius: 10px !important;
+  border-radius: 8px !important;
 }
 
 .gsc-reactions-count,
@@ -88,7 +88,7 @@ textarea {
 }
 
 a {
-  color: #8be9fd !important;
+  color: #bd93f9 !important;
 }
 
 .gsc-pagination-button {

@@ -1,0 +1,105 @@
+main {
+  --color-prettylights-syntax-comment: #6b6280;
+  --color-prettylights-syntax-constant: #6d28d9;
+  --color-prettylights-syntax-entity: #6d28d9;
+  --color-prettylights-syntax-storage-modifier-import: #6d28d9;
+  --color-prettylights-syntax-entity-tag: #6d28d9;
+  --color-prettylights-syntax-keyword: #7c3aed;
+  --color-prettylights-syntax-string: #b45309;
+  --color-prettylights-syntax-variable: #2a2438;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #b91c1c;
+  --color-prettylights-syntax-invalid-illegal-text: #2a2438;
+  --color-prettylights-syntax-invalid-illegal-bg: #fecaca;
+  --color-prettylights-syntax-markup-deleted-text: #b91c1c;
+  --color-prettylights-syntax-markup-inserted-text: #047857;
+  --color-prettylights-syntax-markup-changed-text: #b45309;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #6b6280;
+
+  --color-btn-text: #2a2438;
+  --color-btn-bg: #efeaf8;
+  --color-btn-border: #d9d0ea;
+  --color-btn-shadow: 0 0 transparent;
+  --color-btn-inset-shadow: 0 0 transparent;
+  --color-btn-hover-bg: #e6def4;
+  --color-btn-hover-border: #6d28d9;
+  --color-btn-primary-text: #fffcff;
+  --color-btn-primary-bg: #6d28d9;
+  --color-btn-primary-border: #6d28d9;
+  --color-btn-primary-hover-bg: #7c3aed;
+  --color-btn-primary-hover-border: #7c3aed;
+  --color-btn-primary-selected-bg: #6d28d9;
+
+  --color-fg-default: #2a2438;
+  --color-fg-muted: #6b6280;
+  --color-fg-subtle: #8b80a0;
+
+  --color-canvas-default: #f6f3fb;
+  --color-canvas-overlay: #fffcff;
+  --color-canvas-inset: #efeaf8;
+  --color-canvas-subtle: #fffcff;
+
+  --color-border-default: #d9d0ea;
+  --color-border-muted: #e6def4;
+
+  --color-neutral-muted: rgba(109, 40, 217, 0.12);
+  --color-accent-fg: #6d28d9;
+  --color-accent-emphasis: #6d28d9;
+  --color-accent-muted: rgba(109, 40, 217, 0.28);
+  --color-accent-subtle: rgba(109, 40, 217, 0.1);
+
+  --color-social-reaction-bg-hover: #efeaf8;
+  --color-social-reaction-bg-reacted-hover: rgba(109, 40, 217, 0.12);
+
+  --color-danger-fg: #b91c1c;
+  --color-success-fg: #047857;
+
+  font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif !important;
+  background: transparent !important;
+}
+
+.gsc-main,
+.gsc-comments,
+.gsc-comment-box,
+.gsc-timeline {
+  background: transparent !important;
+}
+
+.form-control,
+.gsc-comment-box-textarea,
+textarea {
+  border: 1px solid #d9d0ea !important;
+  border-radius: 8px !important;
+  background: #fffcff !important;
+  color: #2a2438 !important;
+}
+
+.btn-primary,
+.gsc-comment-box-buttons .btn-primary {
+  border-radius: 8px !important;
+}
+
+.gsc-reactions-count,
+.gsc-replies-count {
+  color: #6b6280 !important;
+}
+
+.gsc-comment .gsc-comment-author {
+  color: #2a2438 !important;
+}
+
+a {
+  color: #6d28d9 !important;
+}
+
+.gsc-pagination-button {
+  border-color: #d9d0ea !important;
+}
+
+.gsc-powered-by,
+.gsc-comments > .gsc-header .gsc-left-header .gsc-comments-count-separator {
+  opacity: 0.35;
+}
+
+.gsc-powered-by {
+  font-size: 11px !important;
+}

@@ -27,7 +27,7 @@ const children = series ? sortBySeries(filtered) : sortEntries(filtered);
 ---
 
 <Layout title={title} description={description}>
-  <PageBackground />
+  <PageBackground photo />
   <header class="page-hero">
     <div class="shell">
       <h1 transition:name={`title-${entry?.id || title}`}>{title}</h1>

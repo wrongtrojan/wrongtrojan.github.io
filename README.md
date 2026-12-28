@@ -1,6 +1,6 @@
 ## 个人博客
 
-基于 Astro 的静态个人博客，记录数学、计算机科学与文学创作。视觉延续 Dracula 配色与 JetBrains Mono，部署在 [GitHub Pages](https://wrongtrojan.github.io/)。
+基于 Astro 的静态个人博客，记录数学、计算机科学与文学创作。部署在 [GitHub Pages](https://wrongtrojan.github.io/)。
 
 ## 本地开发
 
