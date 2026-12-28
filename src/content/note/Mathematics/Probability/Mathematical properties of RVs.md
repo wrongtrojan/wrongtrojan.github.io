@@ -5,7 +5,7 @@ date: 2026-10-29
 draft: false
 weight: 2
 tags: ["概率", "期望", "方差"]
-series: ["概率论"]
+series: ["概率论与数理统计"]
 series_order: 2
 ---
 

@@ -5,7 +5,7 @@ date: 2026-10-29
 draft: false
 weight: 4
 tags: ["概率", "变换", "卷积"]
-series: ["概率论"]
+series: ["概率论与数理统计"]
 series_order: 4
 ---
 

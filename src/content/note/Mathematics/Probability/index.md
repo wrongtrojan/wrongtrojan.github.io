@@ -1,5 +1,5 @@
 ---
-title: "概率论"
+title: "概率论与数理统计"
 slug: "mathematics/probability"
-description: "所有概率论笔记"
+description: "所有概率论与数理统计笔记"
 ---

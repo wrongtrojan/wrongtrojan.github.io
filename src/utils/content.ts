@@ -67,11 +67,11 @@ export function seriesPath(name: string) {
   return `/series/${encodeURIComponent(name)}/`;
 }
 
-export function notesInSeries(notes: CollectionEntry<'note'>[], name: string) {
+export function notesInSeries<T extends Entry>(notes: T[], name: string) {
   return sortBySeries(notes.filter((item) => !item.data.draft && !isIndex(item) && item.data.series.includes(name)));
 }
 
-export function folderSiblings(entry: Entry, notes: CollectionEntry<'note'>[]) {
+export function folderSiblings<T extends Entry>(entry: T, notes: T[]) {
   const id = treeId(entry);
   const parent = id.includes('/') ? id.slice(0, id.lastIndexOf('/')) : '';
   return sortEntries(notes.filter((item) => {

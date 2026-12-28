@@ -5,7 +5,7 @@ date: 2026-10-29
 draft: false
 weight: 5
 tags: ["概率", "不等式", "极限定理"]
-series: ["概率论"]
+series: ["概率论与数理统计"]
 series_order: 5
 ---
 

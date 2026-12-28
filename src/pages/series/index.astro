@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageBackground from '../../components/PageBackground.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { isIndex, seriesPath } from '../../utils/content';
-const all = (await getCollection('note')).filter((entry) => !entry.data.draft && !isIndex(entry));
+const all = [...(await getCollection('note')), ...(await getCollection('create'))].filter((entry) => !entry.data.draft && !isIndex(entry));
 const series = [...new Set(all.flatMap((entry) => entry.data.series))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
 ---
 <Layout title="系列" description="系列">

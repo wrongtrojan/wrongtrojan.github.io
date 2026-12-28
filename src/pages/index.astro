@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { site } from '../data/site';
-import { entryPath, isIndex, plainSummary } from '../utils/content';
+import { entryPath, isIndex, plainSummary, treeId } from '../utils/content';
 import hero from '../assets/homepageImage.png';
 import author from '../assets/author.jpg';
 
@@ -13,12 +13,40 @@ const notes = (await getCollection('note', dated))
   .filter((entry) => !isIndex(entry))
   .sort((a, b) => (b.data.date?.valueOf() || 0) - (a.data.date?.valueOf() || 0));
 
-const novels = (await getCollection('create', dated))
-  .filter((entry) => !isIndex(entry))
+const createEntries = await getCollection('create');
+const createIndexes = createEntries.filter((entry) => !entry.data.draft && isIndex(entry) && treeId(entry));
+const novels = createEntries
+  .filter((entry) => dated(entry) && !isIndex(entry))
   .sort((a, b) => (b.data.date?.valueOf() || 0) - (a.data.date?.valueOf() || 0));
 
 const latestNotes = notes.slice(0, 3);
-const latestNovels = novels.slice(0, 3);
+const latestNovels: { href: string; title: string; summary: string; date?: Date; id: string }[] = [];
+const seenWorks = new Set<string>();
+for (const entry of novels) {
+  const id = treeId(entry);
+  const folder = id.includes('/') ? id.slice(0, id.lastIndexOf('/')) : '';
+  if (folder) {
+    if (seenWorks.has(folder)) continue;
+    seenWorks.add(folder);
+    const index = createIndexes.find((item) => treeId(item) === folder);
+    latestNovels.push({
+      href: index ? entryPath(index) : entryPath(entry),
+      title: index?.data.title || entry.data.title,
+      summary: plainSummary(index?.body, index?.data.description) || plainSummary(entry.body, entry.data.description),
+      date: entry.data.date,
+      id: index?.id || entry.id,
+    });
+  } else {
+    latestNovels.push({
+      href: entryPath(entry),
+      title: entry.data.title,
+      summary: plainSummary(entry.body, entry.data.description),
+      date: entry.data.date,
+      id: entry.id,
+    });
+  }
+  if (latestNovels.length === 3) break;
+}
 ---
 
 <Layout>
@@ -58,16 +86,16 @@ const latestNovels = novels.slice(0, 3);
     <section class="recent-section shell">
       <div class="recent-section-heading">
         <h2>创作</h2>
-        <a class="section-more" href="/create/novel/">查看更多 <span aria-hidden="true">→</span></a>
+        <a class="section-more" href="/create/">查看更多 <span aria-hidden="true">→</span></a>
       </div>
       <div class="article-list preview-grid">
         {latestNovels.map((entry) => (
           <ArticleCard
-            href={entryPath(entry)}
-            title={entry.data.title}
-            summary={plainSummary(entry.body, entry.data.description)}
+            href={entry.href}
+            title={entry.title}
+            summary={entry.summary}
             badge="创作"
-            meta={entry.data.date ? [entry.data.date.toISOString().slice(0, 10)] : []}
+            meta={entry.date ? [entry.date.toISOString().slice(0, 10)] : []}
             transitionName={`title-${entry.id}`}
           />
         ))}

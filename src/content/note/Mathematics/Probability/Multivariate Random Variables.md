@@ -5,7 +5,7 @@ date: 2026-10-29
 draft: false
 weight: 3
 tags: ["概率", "随机向量", "正态分布"]
-series: ["概率论"]
+series: ["概率论与数理统计"]
 series_order: 3
 ---
 

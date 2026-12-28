@@ -16,14 +16,10 @@ export const nav: { label: string; href: string; children?: { label: string; hre
     children: [
       { label: '计算机科学', href: '/note/computerscience/' },
       { label: '数学', href: '/note/mathematics/' },
-      { label: '其他', href: '/note/others/' },
     ],
   },
   {
     label: '创作',
     href: '/create/',
-    children: [
-      { label: '小说', href: '/create/novel/' },
-    ],
   },
 ];

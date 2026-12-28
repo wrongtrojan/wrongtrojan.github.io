@@ -4,11 +4,14 @@ import DirectoryView from '../../components/DirectoryView.astro';
 import { notesInSeries } from '../../utils/content';
 
 export async function getStaticPaths() {
-  const notes = (await getCollection('note')).filter((entry) => !entry.data.draft);
-  const series = [...new Set(notes.flatMap((entry) => entry.data.series))];
+  const entries = [
+    ...(await getCollection('note')),
+    ...(await getCollection('create')),
+  ].filter((entry) => !entry.data.draft);
+  const series = [...new Set(entries.flatMap((entry) => entry.data.series))];
   return series.map((name) => ({
     params: { series: name },
-    props: { name, entries: notesInSeries(notes, name) },
+    props: { name, entries: notesInSeries(entries, name) },
   }));
 }
 const { name, entries } = Astro.props;

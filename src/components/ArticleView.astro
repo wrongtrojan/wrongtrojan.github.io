@@ -11,7 +11,7 @@ import { formatDate, entryPath, notesInSeries, seriesPath } from '../utils/conte
 
 interface Props {
   entry: CollectionEntry<'note'> | CollectionEntry<'create'>;
-  notes?: CollectionEntry<'note'>[];
+  notes?: (CollectionEntry<'note'> | CollectionEntry<'create'>)[];
   Content: any;
   headings: any[];
   previous?: CollectionEntry<'note'> | CollectionEntry<'create'>;
@@ -20,7 +20,7 @@ interface Props {
 const { entry, notes = [], Content, headings, previous, next } = Astro.props;
 const fiction = entry.collection === 'create';
 const words = (entry.body || '').replace(/\s/g, '').length;
-const seriesName = !fiction ? entry.data.series[0] : '';
+const seriesName = entry.data.series[0] || '';
 const seriesNotes = seriesName ? notesInSeries(notes, seriesName) : [];
 const seriesIndex = seriesNotes.findIndex((item) => item.id === entry.id);
 ---
